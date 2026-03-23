@@ -1,22 +1,36 @@
 import "./CardContainer.css";
 
-function Card({ title, imagesList }) {
+function Card({ title, imagesList, handleCardClick }) {
   return (
-    <div className="card">
+    <div
+      onClick={() => {
+        handleCardClick(title);
+      }}
+      className="card"
+    >
       <img src={imagesList[title] ?? null} alt={title} />
       <p>{title}</p>
     </div>
   );
 }
 
-export default function CardContainer({ imagesList, imageTitles }) {
+export default function CardContainer({
+  imagesList,
+  imageTitles,
+  handleCardClick,
+}) {
   return (
     <div id="card-container">
-      {
-        imageTitles.map(title => {
-          return <Card key={title} title={title} imagesList={imagesList} />
-        })
-      }
+      {imageTitles.map((title) => {
+        return (
+          <Card
+            key={title}
+            title={title}
+            imagesList={imagesList}
+            handleCardClick={handleCardClick}
+          />
+        );
+      })}
     </div>
   );
 }
