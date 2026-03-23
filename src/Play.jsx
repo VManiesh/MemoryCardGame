@@ -13,8 +13,6 @@ const imageTitles = [
 
 shuffleArray();
 
-let currentStore = []; // stores all the cards that are clicked this round by the user
-
 function shuffleArray(arr = imageTitles) {
   let i = arr.length,
     j,
@@ -31,6 +29,8 @@ function Play({ changeCurScreen, highScore, setHighScore }) {
   const [gamekey, setGamekey] = useState(1);
   const [imagesList, setImage] = useState({});
   const [score, setScore] = useState(0);
+  // Stores all the cards that are clicked this round by the user
+  const [currentStore, setCurrentStore] = useState([]);
 
   useEffect(() => {
     getAllImages(imageTitles, setImage);
@@ -43,21 +43,22 @@ function Play({ changeCurScreen, highScore, setHighScore }) {
   }
 
   function handleCardClick(title) {
-    shuffleArray();
-
-    if (!currentStore.includes(title)) {
-      // Game continues as the entry does not exist
-      currentStore.push(title);
-      if (score + 1 > highScore) setHighScore(score + 1);
-      checkWin(score + 1);
-
-      setScore(score + 1);
-    } else {
-      // Game resets
+    if (currentStore.includes(title)) {
+      // Game resets because it is lost
       setGamekey(gamekey + 1);
       setScore(0);
-      currentStore = [];
+      setCurrentStore([]);
+
+      changeCurScreen("lose");
     }
+
+    // Game continues as the entry does not exist
+    shuffleArray();
+    setCurrentStore([...currentStore, title]);
+    if (score + 1 > highScore) setHighScore(score + 1);
+    checkWin(score + 1);
+
+    setScore(score + 1);
   }
 
   return (

@@ -16,6 +16,8 @@ export default function App() {
         />
       );
     case "win":
-      return <Win changeCurScreen={changeCurScreen} />;
+      return <Win changeCurScreen={changeCurScreen} didWin={true}/>;
+    case "lose":
+      return <Win changeCurScreen={changeCurScreen} didWin={false}/>;
   }
 }
