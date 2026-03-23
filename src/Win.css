@@ -1,0 +1,19 @@
+.win {
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5vh;
+}
+
+.win > button {
+  padding: 8px 16px;
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  font-size: medium;
+
+  background-color: var(--accent-bg);
+  color: var(--accent);
+}
