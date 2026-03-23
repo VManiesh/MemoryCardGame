@@ -15,12 +15,6 @@ shuffleArray();
 
 let currentStore = []; // stores all the cards that are clicked this round by the user
 
-function checkWin(curscore) {
-  if (curscore < imageTitles.length) return;
-
-  // {add functions later to do the win condition thing}
-}
-
 function shuffleArray(arr = imageTitles) {
   let i = arr.length,
     j,
@@ -33,15 +27,20 @@ function shuffleArray(arr = imageTitles) {
   }
 }
 
-function Play() {
+function Play({ changeCurScreen, highScore, setHighScore }) {
   const [gamekey, setGamekey] = useState(1);
   const [imagesList, setImage] = useState({});
   const [score, setScore] = useState(0);
-  const [highScore, setHighScore] = useState(0);
 
   useEffect(() => {
     getAllImages(imageTitles, setImage);
   }, []);
+
+  function checkWin(curscore) {
+    if (curscore < imageTitles.length) return;
+
+    changeCurScreen("win");
+  }
 
   function handleCardClick(title) {
     shuffleArray();
