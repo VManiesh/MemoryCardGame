@@ -9,6 +9,8 @@ const imageTitles = [
   "image 2",
   "image 3",
   "image 4",
+  "image 5",
+  "image 6",
 ];
 
 shuffleArray();

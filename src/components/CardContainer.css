@@ -1,20 +1,24 @@
 #card-container{
   --border-radius: 12px;
+  --img-width: max(250px, 16vw);
   /* background-color: rebeccapurple; */
   padding: 8px;
 
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-around;
   gap: 8px;
 }
 
 .card{
   border-radius: var(--border-radius);
+  margin-bottom: min(5vh, 2vw);
   color: var(--text-h);
   background-color: var(--social-bg);
   padding: 8px;
 }
 
 .card > img{
+  width: var(--img-width);
   border-radius: var(--border-radius);
 }
