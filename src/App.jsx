@@ -36,7 +36,7 @@ shuffleArray();
 
 export default function App() {
   const [highScore, setHighScore] = useState(0);
-  const [curScreen, changeCurScreen] = useState("play");
+  const [curScreen, changeCurScreen] = useState("start");
   const [imagesList, setImage] = useState({});
 
   useEffect(() => {
