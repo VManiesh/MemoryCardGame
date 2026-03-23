@@ -1,6 +1,9 @@
-import API_KEY from "../../secret/API_KEY";
+// import API_KEY from "../../secret/API_KEY";
+const API_KEY = import.meta.env.VITE_API_KEY;
+// Now use apiKey in your fetch call
 import sampleImage from "../assets/sampleWhite.png";
 
+// eslint-disable-next-line no-unused-vars
 async function getAllImagesMock(titleList, setImage) {
   // Mock function to mimic getting images
 
