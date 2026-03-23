@@ -1,10 +1,10 @@
 import { useState } from "react";
 import Play from "./Play.jsx";
-import Win from "./Win.jsx";
+import StatusScreen from "./StatusScreen.jsx";
 
 export default function App() {
   const [highScore, setHighScore] = useState(0);
-  const [curScreen, changeCurScreen] = useState("play");
+  const [curScreen, changeCurScreen] = useState("start");
 
   switch (curScreen) {
     case "play":
@@ -16,8 +16,10 @@ export default function App() {
         />
       );
     case "win":
-      return <Win changeCurScreen={changeCurScreen} didWin={true}/>;
+      return <StatusScreen changeCurScreen={changeCurScreen} status={"win"}/>;
     case "lose":
-      return <Win changeCurScreen={changeCurScreen} didWin={false}/>;
+      return <StatusScreen changeCurScreen={changeCurScreen} status={"lose"}/>;
+    case "start":
+      return <StatusScreen changeCurScreen={changeCurScreen} status={"start"}/>;
   }
 }
