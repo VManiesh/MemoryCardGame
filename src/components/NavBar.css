@@ -1,0 +1,9 @@
+.navbar {
+  position: sticky;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
