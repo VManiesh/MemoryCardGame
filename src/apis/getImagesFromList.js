@@ -1,20 +1,50 @@
+import API_KEY from "../../secret/API_KEY";
 import sampleImage from "../assets/sampleWhite.png";
 
 async function getAllImagesMock(titleList, setImage) {
   // Mock function to mimic getting images
 
-  const mockIntervalDuration = 0; // 1500
+  const mockIntervalDuration = 1500; // 1500
 
-  for(let title of titleList){
-    await new Promise(resolve => setTimeout(resolve, mockIntervalDuration))
+  for (let title of titleList) {
+    await new Promise((resolve) => setTimeout(resolve, mockIntervalDuration));
 
-    setImage(p => {
+    setImage((p) => {
       return {
         ...p,
         [title]: sampleImage,
-      }
-    })
+      };
+    });
   }
 }
 
-export default getAllImagesMock;
+async function getAllImages(titleList, setImage) {
+  titleList.map(async (title) => {
+    const urlLink = `https://api.pexels.com/v1/search?query=${title}&orientation=square&per_page=1`;
+    try {
+      const response = await fetch(urlLink, {
+        headers: {
+          Authorization: API_KEY,
+        },
+      });
+
+      if (!response.ok) {
+        console.log(`Error: ${response.status}`);
+      }
+
+      const data = await response.json();
+      const imageLink = data.photos[0].src.original;
+
+      setImage((p) => {
+        return {
+          ...p,
+          [title]: imageLink,
+        };
+      });
+    } catch (error) {
+      console.error("Could not fetch images: ", error);
+    }
+  });
+}
+
+export default getAllImages;

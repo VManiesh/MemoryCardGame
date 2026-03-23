@@ -1,42 +1,19 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import NavBar from "./components/NavBar";
 import CardContainer from "./components/CardContainer";
-import getAllImages from "./apis/getImagesFromList";
 
-// prettier-ignore
-const imageTitles = [
-  "image 1",
-  "image 2",
-  "image 3",
-  "image 4",
-  "image 5",
-  "image 6",
-];
-
-shuffleArray();
-
-function shuffleArray(arr = imageTitles) {
-  let i = arr.length,
-    j,
-    temp;
-  while (--i > 0) {
-    j = Math.floor(Math.random() * (i + 1));
-    temp = arr[j];
-    arr[j] = arr[i];
-    arr[i] = temp;
-  }
-}
-
-function Play({ changeCurScreen, highScore, setHighScore }) {
+function Play({
+  changeCurScreen,
+  highScore,
+  setHighScore,
+  imageTitles,
+  shuffleArray,
+  imagesList,
+}) {
   const [gamekey, setGamekey] = useState(1);
-  const [imagesList, setImage] = useState({});
   const [score, setScore] = useState(0);
   // Stores all the cards that are clicked this round by the user
   const [currentStore, setCurrentStore] = useState([]);
-
-  useEffect(() => {
-    getAllImages(imageTitles, setImage);
-  }, []);
 
   function checkWin(curscore) {
     if (curscore < imageTitles.length) return;
