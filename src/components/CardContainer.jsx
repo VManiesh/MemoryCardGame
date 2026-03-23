@@ -1,22 +1,22 @@
 import "./CardContainer.css";
-import sampleImg from "../assets/sampleWhite.png";
 
-function Card({ title, img }) {
+function Card({ title, imagesList }) {
   return (
     <div className="card">
-      <img src={img} alt="sample" />
+      <img src={imagesList[title] ?? null} alt={title} />
       <p>{title}</p>
     </div>
   );
 }
 
-export default function CardContainer() {
+export default function CardContainer({ imagesList, imageTitles }) {
   return (
     <div id="card-container">
-      <Card img={sampleImg} title="Sample image" />
-      <Card img={sampleImg} title="Sample image" />
-      <Card img={sampleImg} title="Sample image" />
-      <Card img={sampleImg} title="Sample image" />
+      {
+        imageTitles.map(title => {
+          return <Card key={title} title={title} imagesList={imagesList} />
+        })
+      }
     </div>
   );
 }
